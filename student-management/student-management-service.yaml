@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: student-management-service
+  namespace: devops
+spec:
+  selector:
+    app: student-management
+  type: NodePort
+  ports:
+    - name: http
+      port: 8089          # Port du service interne
+      targetPort: 8080    # Port sur lequel le Pod écoute
+      nodePort: 30869     # Port exposé sur le Node
+
